@@ -1,0 +1,144 @@
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,500&family=Manrope:wght@400;500;600;700;800&family=Amiri+Quran&family=Noto+Naskh+Arabic:wght@400;600;700&display=swap');
+@import "tailwindcss";
+
+/* Enable class-based dark mode (toggled via ThemeContext, not OS preference) */
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --color-cream: #FBF6EC;
+  --color-cream-deep: #F3E8D6;
+  --color-parchment: #EFE2C9;
+  --color-brown: #4A2C20;
+  --color-brown-deep: #33190F;
+  --color-espresso: #6B4130;
+  --color-beige: #D9C4A0;
+  --color-beige-dark: #C2A778;
+  --color-gold: #C6A45C;
+  --color-gold-soft: #DCC488;
+  --color-gold-deep: #A8823C;
+  --color-ink: #2E1B12;
+
+  /* Fixed "brand-dark" surfaces (hero/footer/CTA/buttons) — these never
+     flip with light/dark mode, they're always a dark chocolate panel with
+     light text on top. --color-brown/-deep above remain the theme's "ink"
+     tokens and DO flip in dark mode (see .dark overrides below). */
+  --color-onyx: #4A2C20;
+  --color-onyx-deep: #33190F;
+
+  /* Card/input "surface" — white in light mode, dark panel in dark mode */
+  --color-surface: #FFFFFF;
+
+  --font-display: 'Cormorant Garamond', serif;
+  --font-body: 'Manrope', sans-serif;
+  --font-arabic: 'Amiri Quran', serif;
+  --font-arabic-ui: 'Noto Naskh Arabic', serif;
+}
+
+/* ---------- Dark mode palette ---------- */
+.dark {
+  --color-cream: #1B120C;
+  --color-cream-deep: #241A12;
+  --color-parchment: #2C2015;
+  --color-brown: #EFE1CB;
+  --color-brown-deep: #FBF3E4;
+  --color-beige: #4A3826;
+  --color-beige-dark: #5E4630;
+  --color-gold-deep: #E0B563;
+  --color-ink: #EFE1CB;
+  --color-surface: #241A12;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--color-cream);
+  color: var(--color-ink);
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* ---------- Islamic geometric pattern (signature texture) ---------- */
+.islamic-pattern {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='84' height='84' viewBox='0 0 84 84'%3E%3Cg fill='none' stroke='%234A2C20' stroke-width='0.6' opacity='0.35'%3E%3Cpath d='M42 2 L62 22 L42 42 L22 22 Z'/%3E%3Cpath d='M42 42 L62 62 L42 82 L22 62 Z'/%3E%3Cpath d='M2 22 L22 2 L42 22 L22 42 Z'/%3E%3Cpath d='M42 22 L62 2 L82 22 L62 42 Z'/%3E%3Ccircle cx='42' cy='42' r='6'/%3E%3C/g%3E%3C/svg%3E");
+  background-repeat: repeat;
+}
+
+.islamic-pattern-gold {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='84' height='84' viewBox='0 0 84 84'%3E%3Cg fill='none' stroke='%23C6A45C' stroke-width='0.7' opacity='0.5'%3E%3Cpath d='M42 2 L62 22 L42 42 L22 22 Z'/%3E%3Cpath d='M42 42 L62 62 L42 82 L22 62 Z'/%3E%3Cpath d='M2 22 L22 2 L42 22 L22 42 Z'/%3E%3Cpath d='M42 22 L62 2 L82 22 L62 42 Z'/%3E%3Ccircle cx='42' cy='42' r='6'/%3E%3C/g%3E%3C/svg%3E");
+  background-repeat: repeat;
+}
+
+/* Illuminated manuscript corner ornament */
+.manuscript-corner {
+  position: absolute;
+  width: 64px;
+  height: 64px;
+  pointer-events: none;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar { width: 8px; height: 8px; }
+::-webkit-scrollbar-track { background: var(--color-cream-deep); }
+::-webkit-scrollbar-thumb { background: var(--color-beige-dark); border-radius: 8px; }
+::-webkit-scrollbar-thumb:hover { background: var(--color-gold-deep); }
+
+/* Focus visibility for accessibility */
+a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visible, select:focus-visible {
+  outline: 2px solid var(--color-gold-deep);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+.text-gradient-gold {
+  background: linear-gradient(120deg, var(--color-gold-deep), var(--color-gold), var(--color-gold-soft));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Fade/rise-in utility (used with IntersectionObserver hook) */
+.reveal {
+  opacity: 0;
+  transform: translateY(18px);
+  transition: opacity 0.7s ease, transform 0.7s ease;
+}
+.reveal.reveal-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.arabic-text {
+  font-family: var(--font-arabic);
+  direction: rtl;
+  line-height: 2.6;
+}
+
+.font-display { font-family: var(--font-display); }
+.font-body { font-family: var(--font-body); }
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* ---------- Simplified Tajweed color guide ----------
+   Approximate, educational color-coding (not a scholarly-grade Tajweed
+   engine) applied by src/utils/tajweed.js when the reader toggles it on. */
+.tajweed-ghunnah { color: #2E7D32; font-weight: 600; }      /* noon/meem + shaddah (nasal sound) */
+.tajweed-qalqalah { color: #1565C0; font-weight: 600; }      /* ق ط ب ج د with sukun (echoing bounce) */
+.tajweed-madd { color: #B8860B; font-weight: 600; }          /* elongation letters */
+.dark .tajweed-ghunnah { color: #66BB6A; }
+.dark .tajweed-qalqalah { color: #64B5F6; }
+.dark .tajweed-madd { color: #E0B563; }
